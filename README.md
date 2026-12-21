@@ -21,8 +21,9 @@ Every number below was measured directly by running `benchmarks/run_benchmarks.p
 | Engine / Control Plane Check | Measured Result | Source Artifact |
 |---|---|---|
 | **Planted Migration Faults Caught** | **5 / 5** (`timezone_drift`, `float_precision_drift`, `late_cdc_duplicates`, `breaking_schema_evolution`, `silent_pii_leak`) | `benchmarks/results.json` |
-| **PySpark 3.5.3 Crash-Replay Idempotency** *(Linux Docker, 2 GB cap)* | **500,000 trips + 254,546 CDC → 250,000 Silver rows · 0 duplicates after full batch replay · 4,546 late dupes quarantined · 27,468 rows/s (27.47 s)** | `benchmarks/spark_medallion_results.json` |
-| **PySpark Skew-Join Fix** *(`pu_zone_id=101`, ~45% skew)* | **4,081.99 ms → 1,241.44 ms (3.29× speedup, exact parity)** | `benchmarks/spark_skew_results.json` |
+| **PySpark 3.5.3 + Delta Lake 3.2.0 ACID `MERGE`** *(Linux Docker, 2 GB cap)* | **500K trips + 254,546 CDC → 250,000 Silver rows · 2 `_delta_log` commits (`WRITE` v0 → `MERGE` v1) · 0 duplicates on time-travel verify · 4,546 late dupes quarantined · 12,239 rows/s (61.65 s)** | `benchmarks/spark_medallion_results.json` |
+| **PySpark Skew-Join Fix** *(`pu_zone_id=101`, ~45% skew)* | **5,244.07 ms → 1,424.67 ms (3.68× speedup, exact parity)** | `benchmarks/spark_skew_results.json` |
+| **Live `$0` Google BigQuery Sandbox** *(`INFORMATION_SCHEMA.JOBS_BY_PROJECT`)* | **`88.0%` fewer bytes processed (`19.83 MB → 2.38 MB`) · `47.4%` fewer bytes billed (`19.92 MB → 10.49 MB`) · `56.7%` lower slot-ms (`67 → 29 ms`) · exact parity (`16,667` trips / `$688,662.38`)** | `benchmarks/bq_plan_audit.json` |
 | **Partition Merkle/XOR Parity (Clean Table)** | **100.0% row drilldown skipped** in **367.58 ms** | `docs/artifacts/parity_diff.json` |
 | **Partition Merkle/XOR Parity (Faulty Target)** | **11 / 11 mismatched partitions flagged · `$-769.94` exact dollar delta detected** | `docs/artifacts/parity_diff.json` |
 | **`sqlglot` SQL Transpiler (Databricks/Snowflake → BigQuery)** | **12 / 12 (100.0%) valid BigQuery AST · 5 semantic drift hazards linted** | `src/merklelake/transpiler.py` |

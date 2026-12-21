@@ -1,9 +1,9 @@
 {
   "engine": "PySpark 3.5.3",
   "skew_key": "pu_zone_id=101 (~45% of rows)",
-  "naive_shuffle_join_ms": 4081.99,
-  "broadcast_join_ms": 1241.44,
-  "speedup_x": 3.29,
+  "naive_shuffle_join_ms": 5244.07,
+  "broadcast_join_ms": 1424.67,
+  "speedup_x": 3.68,
   "naive_groups": 10,
   "broadcast_groups": 10,
   "parity_ok": true

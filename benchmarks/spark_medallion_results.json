@@ -1,13 +1,30 @@
 {
-  "engine": "PySpark 3.5.3 (Linux Docker, local[2])",
+  "engine": "PySpark 3.5.3 + Delta Lake 3.2.0 (Linux Docker, local[2])",
+  "open_table_format": "Delta Lake 3.2.0",
   "bronze_trips_rows": 500000,
   "bronze_cdc_rows": 254546,
   "silver_cdc_dedup_rows": 250000,
   "quarantined_late_dupes": 4546,
-  "crash_replay_output_rows": 250000,
-  "duplicates_after_crash_replay": 0,
+  "time_travel_v0_rows": 250000,
+  "time_travel_v1_rows": 250000,
+  "duplicates_after_acid_merge": 0,
+  "delta_log_commits": 2,
+  "delta_history": [
+    {
+      "version": 0,
+      "operation": "WRITE"
+    },
+    {
+      "version": 1,
+      "operation": "MERGE"
+    }
+  ],
+  "delta_log_files": [
+    "00000000000000000000.json",
+    "00000000000000000001.json"
+  ],
   "idempotent_replay_verified": true,
   "gold_partitions_rows": 30,
-  "duration_s": 27.47,
-  "throughput_rows_per_s": 27468
+  "duration_s": 61.65,
+  "throughput_rows_per_s": 12239
 }

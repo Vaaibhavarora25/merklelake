@@ -11,7 +11,7 @@
     "drilldown_savings_pct": 0.0,
     "global_dollar_delta": -769.94,
     "verdict": "FAIL_DRIFT_DETECTED",
-    "duration_ms": 1321.6,
+    "duration_ms": 1569.29,
     "partitions": [
       {
         "partition_date": "2026-10-28",
@@ -225,7 +225,7 @@
     "drilldown_savings_pct": 100.0,
     "global_dollar_delta": 0.0,
     "verdict": "PASS",
-    "duration_ms": 367.58,
+    "duration_ms": 563.63,
     "partitions": [
       {
         "partition_date": "2026-10-29",

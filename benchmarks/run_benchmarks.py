@@ -79,12 +79,16 @@ def main() -> int:
     # Check if real Docker PySpark results already exist and include them if present
     spark_medallion = None
     spark_skew = None
+    bq_audit = None
     sm_path = bench_dir / "spark_medallion_results.json"
     sk_path = bench_dir / "spark_skew_results.json"
+    bq_path = bench_dir / "bq_plan_audit.json"
     if sm_path.exists():
         spark_medallion = json.loads(sm_path.read_text(encoding="utf-8"))
     if sk_path.exists():
         spark_skew = json.loads(sk_path.read_text(encoding="utf-8"))
+    if bq_path.exists():
+        bq_audit = json.loads(bq_path.read_text(encoding="utf-8"))
 
     # Verify all 5 faults were caught
     faults_caught = {
@@ -148,6 +152,7 @@ def main() -> int:
         "faults_caught": faults_caught,
         "spark_medallion": spark_medallion,
         "spark_skew": spark_skew,
+        "bq_plan_audit": bq_audit,
     }
 
     (bench_dir / "results.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")

@@ -1,0 +1,37 @@
+{
+  "backend": "Google BigQuery Sandbox ($0, live)",
+  "project_id": "turnkey-antler-467515-i3",
+  "dataset": "merklelake_gold",
+  "rows_loaded": 500000,
+  "naive_unpartitioned": {
+    "job_id": "ml_naive_699dc870",
+    "total_bytes_processed": 19833334,
+    "total_bytes_billed": 19922944,
+    "total_slot_ms": 67,
+    "duration_ms": 159,
+    "result": [
+      {
+        "pickup_date": "2026-11-01",
+        "rev": "688662.38",
+        "tenant_id": "tenant_nyc",
+        "trips": "16667"
+      }
+    ]
+  },
+  "partitioned_clustered": {
+    "job_id": "ml_opt_699dc870",
+    "total_bytes_processed": 2383334,
+    "total_bytes_billed": 10485760,
+    "total_slot_ms": 29,
+    "duration_ms": 148,
+    "result": [
+      {
+        "pickup_date": "2026-11-01",
+        "rev": "688662.38",
+        "tenant_id": "tenant_nyc",
+        "trips": "16667"
+      }
+    ]
+  },
+  "bytes_processed_reduction_pct": 88.0
+}

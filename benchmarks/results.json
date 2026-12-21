@@ -3,7 +3,7 @@
     "total_trips": 500000,
     "total_cdc_events": 254546,
     "total_notes": 20000,
-    "generation_s": 10.07,
+    "generation_s": 9.94,
     "timezone_drift_rows": 3560,
     "float_precision_drift_rows": 14502,
     "float_drift_dollar_delta": -769.94,
@@ -20,8 +20,8 @@
     "faulty_verdict": "FAIL_DRIFT_DETECTED",
     "clean_verdict": "PASS",
     "clean_drilldown_savings_pct": 100.0,
-    "faulty_duration_ms": 1321.6,
-    "clean_duration_ms": 367.58,
+    "faulty_duration_ms": 1569.29,
+    "clean_duration_ms": 563.63,
     "partitions_checked": 11,
     "partitions_mismatched": 11,
     "global_dollar_delta": -769.94
@@ -70,26 +70,80 @@
     "silent_pii_leak": true
   },
   "spark_medallion": {
-    "engine": "PySpark 3.5.3 (Linux Docker, local[2])",
+    "engine": "PySpark 3.5.3 + Delta Lake 3.2.0 (Linux Docker, local[2])",
+    "open_table_format": "Delta Lake 3.2.0",
     "bronze_trips_rows": 500000,
     "bronze_cdc_rows": 254546,
     "silver_cdc_dedup_rows": 250000,
     "quarantined_late_dupes": 4546,
-    "crash_replay_output_rows": 250000,
-    "duplicates_after_crash_replay": 0,
+    "time_travel_v0_rows": 250000,
+    "time_travel_v1_rows": 250000,
+    "duplicates_after_acid_merge": 0,
+    "delta_log_commits": 2,
+    "delta_history": [
+      {
+        "version": 0,
+        "operation": "WRITE"
+      },
+      {
+        "version": 1,
+        "operation": "MERGE"
+      }
+    ],
+    "delta_log_files": [
+      "00000000000000000000.json",
+      "00000000000000000001.json"
+    ],
     "idempotent_replay_verified": true,
     "gold_partitions_rows": 30,
-    "duration_s": 27.47,
-    "throughput_rows_per_s": 27468
+    "duration_s": 61.65,
+    "throughput_rows_per_s": 12239
   },
   "spark_skew": {
     "engine": "PySpark 3.5.3",
     "skew_key": "pu_zone_id=101 (~45% of rows)",
-    "naive_shuffle_join_ms": 4081.99,
-    "broadcast_join_ms": 1241.44,
-    "speedup_x": 3.29,
+    "naive_shuffle_join_ms": 5244.07,
+    "broadcast_join_ms": 1424.67,
+    "speedup_x": 3.68,
     "naive_groups": 10,
     "broadcast_groups": 10,
     "parity_ok": true
+  },
+  "bq_plan_audit": {
+    "backend": "Google BigQuery Sandbox ($0, live)",
+    "project_id": "turnkey-antler-467515-i3",
+    "dataset": "merklelake_gold",
+    "rows_loaded": 500000,
+    "naive_unpartitioned": {
+      "job_id": "ml_naive_699dc870",
+      "total_bytes_processed": 19833334,
+      "total_bytes_billed": 19922944,
+      "total_slot_ms": 67,
+      "duration_ms": 159,
+      "result": [
+        {
+          "pickup_date": "2026-11-01",
+          "rev": "688662.38",
+          "tenant_id": "tenant_nyc",
+          "trips": "16667"
+        }
+      ]
+    },
+    "partitioned_clustered": {
+      "job_id": "ml_opt_699dc870",
+      "total_bytes_processed": 2383334,
+      "total_bytes_billed": 10485760,
+      "total_slot_ms": 29,
+      "duration_ms": 148,
+      "result": [
+        {
+          "pickup_date": "2026-11-01",
+          "rev": "688662.38",
+          "tenant_id": "tenant_nyc",
+          "trips": "16667"
+        }
+      ]
+    },
+    "bytes_processed_reduction_pct": 88.0
   }
 }

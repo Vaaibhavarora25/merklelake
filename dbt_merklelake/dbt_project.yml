@@ -1,0 +1,21 @@
+name: "merklelake_dbt"
+version: "1.0.0"
+config-version: 2
+
+profile: "merklelake"
+
+model-paths: ["models"]
+test-paths: ["tests"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  data_dir: "data/synth"
+  bq_sandbox_mode: true
+
+models:
+  merklelake_dbt:
+    staging:
+      +materialized: view
+    marts:
+      +materialized: table

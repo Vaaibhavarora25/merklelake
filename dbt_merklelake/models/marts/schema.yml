@@ -1,0 +1,40 @@
+version: 2
+
+models:
+  - name: stg_trips
+    description: "Cleaned Silver trip records with explicit DECIMAL(18,2) precision and UTC timestamps."
+    columns:
+      - name: trip_id
+        tests:
+          - not_null
+          - unique
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: fare_amount
+        tests:
+          - not_null
+
+  - name: stg_payments_cdc
+    description: "Idempotently deduplicated CDC payment events (latest event_ts per payment_id)."
+    columns:
+      - name: payment_id
+        tests:
+          - not_null
+          - unique
+      - name: gross_amount
+        tests:
+          - not_null
+
+  - name: fct_daily_revenue
+    description: "Gold daily revenue mart partitioned by UTC pickup_date and tenant_id (PII-free)."
+    columns:
+      - name: pickup_date
+        tests:
+          - not_null
+      - name: tenant_id
+        tests:
+          - not_null
+      - name: gross_revenue
+        tests:
+          - not_null

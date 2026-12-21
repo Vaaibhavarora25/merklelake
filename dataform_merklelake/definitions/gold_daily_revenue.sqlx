@@ -1,0 +1,23 @@
+config {
+  type: "table",
+  schema: "merklelake_gold",
+  description: "Gold daily revenue mart (BigQuery Sandbox compatible — DDL table + partitioning + clustering)",
+  bigquery: {
+    partitionBy: "pickup_date",
+    clusterBy: ["tenant_id"]
+  },
+  assertions: {
+    nonNull: ["pickup_date", "tenant_id", "gross_revenue"],
+    uniqueKey: ["pickup_date", "tenant_id"]
+  }
+}
+
+SELECT
+  DATE(pickup_ts_utc) AS pickup_date,
+  tenant_id,
+  COUNT(trip_id) AS trip_count,
+  ROUND(SUM(CAST(fare_amount_cents AS NUMERIC) / 100), 2) AS gross_revenue,
+  ROUND(SUM(CAST(tip_amount AS NUMERIC)), 2) AS total_tips
+FROM ${ref("trips_source")}
+WHERE pickup_ts_utc IS NOT NULL
+GROUP BY pickup_date, tenant_id

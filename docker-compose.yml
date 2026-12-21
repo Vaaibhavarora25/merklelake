@@ -1,0 +1,14 @@
+services:
+  spark-iceberg:
+    build:
+      context: .
+      dockerfile: docker/spark-iceberg.Dockerfile
+    mem_limit: 3g
+    environment:
+      SPARK_DRIVER_MEMORY: 2g
+    volumes:
+      - ./data:/workspace/data
+      - ./lakehouse:/workspace/lakehouse
+      - ./benchmarks:/workspace/benchmarks
+      - ./spark_jobs:/workspace/spark_jobs
+    command: python3 spark_jobs/ingest_medallion_iceberg.py

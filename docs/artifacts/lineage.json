@@ -1,0 +1,362 @@
+{
+  "total_nodes": 33,
+  "total_edges": 16,
+  "pii_source_count": 3,
+  "pii_exposed_nodes": 4,
+  "nodes": [
+    {
+      "id": "bronze.dispatch_notes.note_id",
+      "table": "bronze.dispatch_notes",
+      "column": "note_id",
+      "layer": "bronze",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "bronze.dispatch_notes.raw_note",
+      "table": "bronze.dispatch_notes",
+      "column": "raw_note",
+      "layer": "bronze",
+      "pii_tags": [
+        "PII_FREE_TEXT"
+      ],
+      "is_pii": true
+    },
+    {
+      "id": "bronze.dispatch_notes.tenant_id",
+      "table": "bronze.dispatch_notes",
+      "column": "tenant_id",
+      "layer": "bronze",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "bronze.dispatch_notes.trip_id",
+      "table": "bronze.dispatch_notes",
+      "column": "trip_id",
+      "layer": "bronze",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "bronze.trips_source.customer_email",
+      "table": "bronze.trips_source",
+      "column": "customer_email",
+      "layer": "bronze",
+      "pii_tags": [
+        "PII_EMAIL"
+      ],
+      "is_pii": true
+    },
+    {
+      "id": "bronze.trips_source.driver_phone",
+      "table": "bronze.trips_source",
+      "column": "driver_phone",
+      "layer": "bronze",
+      "pii_tags": [
+        "PII_PHONE"
+      ],
+      "is_pii": true
+    },
+    {
+      "id": "dispatch_notes_silver.note_id",
+      "table": "dispatch_notes_silver",
+      "column": "note_id",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "dispatch_notes_silver.sanitized_note",
+      "table": "dispatch_notes_silver",
+      "column": "sanitized_note",
+      "layer": "gold",
+      "pii_tags": [
+        "PII_FREE_TEXT"
+      ],
+      "is_pii": true
+    },
+    {
+      "id": "dispatch_notes_silver.tenant_id",
+      "table": "dispatch_notes_silver",
+      "column": "tenant_id",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "dispatch_notes_silver.trip_id",
+      "table": "dispatch_notes_silver",
+      "column": "trip_id",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "fct_daily_revenue.gross_revenue",
+      "table": "fct_daily_revenue",
+      "column": "gross_revenue",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "fct_daily_revenue.matched_payments",
+      "table": "fct_daily_revenue",
+      "column": "matched_payments",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "fct_daily_revenue.pickup_date",
+      "table": "fct_daily_revenue",
+      "column": "pickup_date",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "fct_daily_revenue.tenant_id",
+      "table": "fct_daily_revenue",
+      "column": "tenant_id",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "fct_daily_revenue.total_tips",
+      "table": "fct_daily_revenue",
+      "column": "total_tips",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "fct_daily_revenue.trip_count",
+      "table": "fct_daily_revenue",
+      "column": "trip_count",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "ranked.cdc_op",
+      "table": "ranked",
+      "column": "cdc_op",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "ranked.event_ts",
+      "table": "ranked",
+      "column": "event_ts",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "ranked.gross_amount",
+      "table": "ranked",
+      "column": "gross_amount",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "ranked.payment_id",
+      "table": "ranked",
+      "column": "payment_id",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "ranked.tenant_id",
+      "table": "ranked",
+      "column": "tenant_id",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "ranked.trip_id",
+      "table": "ranked",
+      "column": "trip_id",
+      "layer": "gold",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_payments_cdc.cdc_op",
+      "table": "stg_payments_cdc",
+      "column": "cdc_op",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_payments_cdc.event_ts",
+      "table": "stg_payments_cdc",
+      "column": "event_ts",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_payments_cdc.gross_amount",
+      "table": "stg_payments_cdc",
+      "column": "gross_amount",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_payments_cdc.payment_id",
+      "table": "stg_payments_cdc",
+      "column": "payment_id",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_payments_cdc.tenant_id",
+      "table": "stg_payments_cdc",
+      "column": "tenant_id",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_payments_cdc.trip_id",
+      "table": "stg_payments_cdc",
+      "column": "trip_id",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_trips.fare_amount",
+      "table": "stg_trips",
+      "column": "fare_amount",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_trips.pickup_date",
+      "table": "stg_trips",
+      "column": "pickup_date",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_trips.tenant_id",
+      "table": "stg_trips",
+      "column": "tenant_id",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_trips.tip_amount",
+      "table": "stg_trips",
+      "column": "tip_amount",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    },
+    {
+      "id": "stg_trips.trip_id",
+      "table": "stg_trips",
+      "column": "trip_id",
+      "layer": "silver",
+      "pii_tags": [],
+      "is_pii": false
+    }
+  ],
+  "edges": [
+    {
+      "source_node": "stg_trips.pickup_date",
+      "target_node": "fct_daily_revenue.pickup_date",
+      "transformation": "t.pickup_date"
+    },
+    {
+      "source_node": "stg_trips.tenant_id",
+      "target_node": "fct_daily_revenue.tenant_id",
+      "transformation": "t.tenant_id"
+    },
+    {
+      "source_node": "stg_trips.trip_id",
+      "target_node": "fct_daily_revenue.trip_count",
+      "transformation": "COUNT(t.trip_id) AS trip_count"
+    },
+    {
+      "source_node": "stg_trips.fare_amount",
+      "target_node": "fct_daily_revenue.gross_revenue",
+      "transformation": "ROUND(SUM(t.fare_amount), 2) AS gross_revenue"
+    },
+    {
+      "source_node": "stg_trips.tip_amount",
+      "target_node": "fct_daily_revenue.total_tips",
+      "transformation": "ROUND(SUM(t.tip_amount), 2) AS total_tips"
+    },
+    {
+      "source_node": "stg_payments_cdc.payment_id",
+      "target_node": "fct_daily_revenue.matched_payments",
+      "transformation": "COUNT(p.payment_id) AS matched_payments"
+    },
+    {
+      "source_node": "ranked.payment_id",
+      "target_node": "stg_payments_cdc.payment_id",
+      "transformation": "payment_id"
+    },
+    {
+      "source_node": "ranked.trip_id",
+      "target_node": "stg_payments_cdc.trip_id",
+      "transformation": "trip_id"
+    },
+    {
+      "source_node": "ranked.tenant_id",
+      "target_node": "stg_payments_cdc.tenant_id",
+      "transformation": "tenant_id"
+    },
+    {
+      "source_node": "ranked.gross_amount",
+      "target_node": "stg_payments_cdc.gross_amount",
+      "transformation": "gross_amount"
+    },
+    {
+      "source_node": "ranked.event_ts",
+      "target_node": "stg_payments_cdc.event_ts",
+      "transformation": "event_ts"
+    },
+    {
+      "source_node": "ranked.cdc_op",
+      "target_node": "stg_payments_cdc.cdc_op",
+      "transformation": "cdc_op"
+    },
+    {
+      "source_node": "bronze.dispatch_notes.note_id",
+      "target_node": "dispatch_notes_silver.note_id",
+      "transformation": "note_id"
+    },
+    {
+      "source_node": "bronze.dispatch_notes.trip_id",
+      "target_node": "dispatch_notes_silver.trip_id",
+      "transformation": "trip_id"
+    },
+    {
+      "source_node": "bronze.dispatch_notes.tenant_id",
+      "target_node": "dispatch_notes_silver.tenant_id",
+      "transformation": "tenant_id"
+    },
+    {
+      "source_node": "bronze.dispatch_notes.raw_note",
+      "target_node": "dispatch_notes_silver.sanitized_note",
+      "transformation": "raw_note AS sanitized_note"
+    }
+  ]
+}

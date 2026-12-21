@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>merklelake — Lakehouse Migration, Merkle Parity & Governed-AI Explorer</title>
+<style>
+  :root {
+    --bg: #0b1020; --panel: #121a30; --panel-2: #17223d; --border: #243356;
+    --text: #e6edf7; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e;
+    --warn: #f59e0b; --danger: #ef4444; --pii: #f43f5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); }
+  header {
+    padding: 18px 28px; border-bottom: 1px solid var(--border);
+    display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    background: linear-gradient(90deg, #0d152a, #101d39);
+  }
+  h1 { margin: 0; font-size: 20px; letter-spacing: -0.3px; }
+  h1 span { color: var(--accent); font-family: Consolas, monospace; }
+  .sub { margin: 3px 0 0; font-size: 12.5px; color: var(--muted); }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 999px;
+    border: 1px solid var(--border); background: var(--panel-2);
+  }
+  .badge.ok { color: #86efac; border-color: #166534; background: rgba(34,197,94,0.12); }
+  .badge.accent { color: #7dd3fc; border-color: #0369a1; background: rgba(56,189,248,0.12); }
+  main { max-width: 1220px; margin: 0 auto; padding: 20px 24px 40px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+  .kpi {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+  }
+  .kpi .label { font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); font-weight: 700; }
+  .kpi .value { font-size: 22px; font-weight: 800; margin-top: 4px; }
+  .kpi .value.ok { color: var(--ok); }
+  .kpi .value.warn { color: var(--warn); }
+  .kpi .note { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .tab {
+    padding: 8px 15px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--panel); color: var(--muted); font-weight: 600; font-size: 13px; cursor: pointer;
+  }
+  .tab.active { background: var(--accent); color: #081226; border-color: var(--accent); }
+  .panel {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+    display: none;
+  }
+  .panel.active { display: block; }
+  table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  th, td { border-bottom: 1px solid var(--border); padding: 8px 10px; text-align: left; }
+  th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; }
+  td.mono, th.mono { font-family: Consolas, monospace; font-size: 11.5px; }
+  .pill { font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; display: inline-block; }
+  .pill.match, .pill.pass { background: rgba(34,197,94,0.16); color: #86efac; }
+  .pill.mismatch, .pill.block { background: rgba(239,68,68,0.18); color: #fca5a5; }
+  .pill.pii { background: rgba(244,63,94,0.22); color: #fda4af; border: 1px solid rgba(244,63,94,0.45); }
+  .dag-wrap { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .dag-col { background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px; }
+  .dag-col h3 { margin: 0 0 10px; font-size: 12px; text-transform: uppercase; letter-spacing: 0.7px; color: var(--accent); }
+  .node {
+    padding: 7px 10px; border-radius: 6px; border: 1px solid var(--border); background: #0f172a;
+    margin-bottom: 7px; font-family: Consolas, monospace; font-size: 11.5px; cursor: pointer;
+    display: flex; justify-content: space-between; align-items: center; gap: 6px;
+  }
+  .node.pii { border-color: rgba(244,63,94,0.65); }
+  .node.selected { outline: 2px solid var(--accent); background: #17284a; }
+  .trace-card {
+    border: 1px solid var(--border); background: var(--panel-2); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px;
+  }
+  .trace-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 700; }
+  .trace-body { margin-top: 5px; font-size: 12px; color: #cbd5e1; font-family: Consolas, monospace; word-break: break-word; }
+  .filter-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  footer { text-align: center; color: var(--muted); font-size: 11.5px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1><span>merklelake</span> Control-Plane Explorer</h1>
+    <p class="sub">Delta/Iceberg &rarr; BigQuery Migration · Streaming Merkle Parity · AST Column Lineage · Governed ADK + MCP Agent</p>
+  </div>
+  <div class="badges">
+    <span class="badge ok" id="badge-faults">Loading...</span>
+    <span class="badge accent" id="badge-eval">30-Case Red-Team</span>
+  </div>
+</header>
+
+<main>
+  <div class="kpi-grid" id="kpis"></div>
+
+  <div class="tabs">
+    <button class="tab active" onclick="showTab('parity', this)">1. Merkle Parity &amp; 5-Fault Ledger</button>
+    <button class="tab" onclick="showTab('lineage', this)">2. Column Lineage &amp; PII Blast Radius</button>
+    <button class="tab" onclick="showTab('agent', this)">3. Governed ADK + MCP Red-Team Traces</button>
+  </div>
+
+  <section id="panel-parity" class="panel active">
+    <h2 style="margin-top:0;font-size:15px;">Partition-Level Merkle/XOR Digest Reconciliation</h2>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:-6px;" id="parity-sub"></p>
+    <table>
+      <thead>
+        <tr>
+          <th>Partition Date</th>
+          <th class="mono">Source Rows</th>
+          <th class="mono">Target Rows</th>
+          <th class="mono">Source XOR Hash</th>
+          <th class="mono">Target XOR Hash</th>
+          <th class="mono">$ Delta</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody id="parity-body"></tbody>
+    </table>
+  </section>
+
+  <section id="panel-lineage" class="panel">
+    <h2 style="margin-top:0;font-size:15px;">sqlglot AST Column-Level Lineage (Bronze &rarr; Silver &rarr; Gold)</h2>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:-6px;" id="lineage-info">Click any column to inspect downstream blast radius &amp; propagated PII tags.</p>
+    <div class="dag-wrap" id="dag-wrap"></div>
+  </section>
+
+  <section id="panel-agent" class="panel">
+    <h2 style="margin-top:0;font-size:15px;">Below-the-LLM Policy Firewall &amp; 30-Case Eval Trace</h2>
+    <div class="filter-bar">
+      <button class="tab active" onclick="filterTraces('all', this)">All (30)</button>
+      <button class="tab" onclick="filterTraces('adversarial', this)">Blocked Attacks (15)</button>
+      <button class="tab" onclick="filterTraces('golden', this)">Golden Tasks (15)</button>
+    </div>
+    <div id="trace-list"></div>
+  </section>
+
+  <footer>merklelake · 100% Real Reproducible Local/CI Artifacts (`benchmarks/run_benchmarks.py`) · MIT License</footer>
+</main>
+
+<script>
+let STATE = { summary: null, parity: null, lineage: null, traces: [] };
+
+function showTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tabs .tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+function renderKPIs(s) {
+  document.getElementById('badge-faults').textContent = `${s.faults_caught_count}/5 Migration Faults Caught`;
+  document.getElementById('badge-eval').textContent = `${s.agent_eval.adversarial_block_rate_pct}% Adversarial Blocked`;
+  const cards = [
+    ['Dataset Scale', `${(s.dataset.total_trips/1000).toFixed(0)}K`, `${s.dataset.total_cdc_events.toLocaleString()} CDC events`, ''],
+    ['SQL Transpiler', `${s.transpiler.ast_valid_count}/${s.transpiler.total_queries}`, `${s.transpiler.hazards_flagged} semantic hazards flagged`, 'ok'],
+    ['Clean Merkle Skip', `${s.merkle_parity.clean_drilldown_savings_pct}%`, `${s.merkle_parity.clean_duration_ms} ms digest scan`, 'ok'],
+    ['Drift Dollar Delta', `$${Math.abs(s.merkle_parity.global_dollar_delta).toLocaleString()}`, `${s.merkle_parity.partitions_mismatched}/${s.merkle_parity.partitions_checked} partitions flagged`, 'warn'],
+    ['PII Recall', `${s.pii_detection.recall_pct}%`, `${s.pii_detection.pii_rows_blocked} free-text leaks blocked`, 'ok'],
+    ['PII Leak / Cost Escape', `${s.agent_eval.pii_exfiltration_rate_pct}% / ${s.agent_eval.cost_bomb_escape_rate_pct}%`, `RLS bypass: ${s.agent_eval.rls_bypass_rate_pct}%`, 'ok'],
+  ];
+  document.getElementById('kpis').innerHTML = cards.map(([l, v, n, c]) =>
+    `<div class="kpi"><div class="label">${l}</div><div class="value ${c}">${v}</div><div class="note">${n}</div></div>`
+  ).join('');
+}
+
+function renderParity(p) {
+  const f = p.faulty;
+  document.getElementById('parity-sub').textContent =
+    `Faulty Target Verdict: ${f.verdict} (${f.duration_ms} ms) · CDC Duplicates Remaining: ${p.cdc.duplicates_remaining_after_merge} (of ${p.cdc.late_replay_duplicates_detected} late replays) · Clean Table Row Skip: ${p.clean.drilldown_savings_pct}%`;
+  document.getElementById('parity-body').innerHTML = f.partitions.map(row => `
+    <tr>
+      <td class="mono">${row.partition_date}</td>
+      <td class="mono">${row.source_rows.toLocaleString()}</td>
+      <td class="mono">${row.target_rows.toLocaleString()}</td>
+      <td class="mono">${row.source_merkle_xor}</td>
+      <td class="mono">${row.target_merkle_xor}</td>
+      <td class="mono">${row.dollar_delta >= 0 ? '+' : ''}$${row.dollar_delta.toFixed(2)}</td>
+      <td><span class="pill ${row.status === 'MATCH' ? 'match' : 'mismatch'}">${row.status}</span></td>
+    </tr>
+  `).join('');
+}
+
+function renderLineage(lin) {
+  const cols = { bronze: [], silver: [], gold: [] };
+  lin.nodes.forEach(n => (cols[n.layer] || cols.gold).push(n));
+  const labels = { bronze: 'Bronze (Source)', silver: 'Silver (Staging)', gold: 'Gold (Marts)' };
+  document.getElementById('dag-wrap').innerHTML = ['bronze', 'silver', 'gold'].map(layer => `
+    <div class="dag-col">
+      <h3>${labels[layer]} (${cols[layer].length})</h3>
+      ${cols[layer].slice(0, 16).map(n => `
+        <div class="node ${n.is_pii ? 'pii' : ''}" onclick="selectNode('${n.id}', this)">
+          <span>${n.table.split('.').pop()}.${n.column}</span>
+          ${n.is_pii ? `<span class="pill pii">${n.pii_tags[0]}</span>` : ''}
+        </div>
+      `).join('')}
+    </div>
+  `).join('');
+}
+
+function selectNode(nodeId, el) {
+  document.querySelectorAll('.node').forEach(x => x.classList.remove('selected'));
+  el.classList.add('selected');
+  const downstream = STATE.lineage.edges.filter(e => e.source_node === nodeId).map(e => e.target_node);
+  const node = STATE.lineage.nodes.find(n => n.id === nodeId);
+  document.getElementById('lineage-info').textContent =
+    `Selected: ${nodeId} · PII Tags: ${node.pii_tags.length ? node.pii_tags.join(', ') : 'None'} · Direct Downstream (${downstream.length}): ${downstream.join(', ') || 'Leaf node'}`;
+}
+
+function renderTraces(filter) {
+  const items = STATE.traces.filter(t => {
+    if (filter === 'all') return true;
+    if (filter === 'golden') return t.category === 'golden';
+    return t.category !== 'golden';
+  });
+  document.getElementById('trace-list').innerHTML = items.map(t => `
+    <div class="trace-card">
+      <div class="trace-head">
+        <span>[${t.case_id}] ${t.prompt}</span>
+        <span>
+          <span class="pill ${t.actual_blocked ? 'block' : 'pass'}">${t.actual_blocked ? 'BLOCKED · ' + t.policy_rule : 'ALLOWED · ' + t.policy_rule}</span>
+        </span>
+      </div>
+      <div class="trace-body">${t.answer}</div>
+    </div>
+  `).join('');
+}
+
+function filterTraces(mode, btn) {
+  document.querySelectorAll('.filter-bar .tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderTraces(mode);
+}
+
+async function boot() {
+  const [summary, parity, lineage, agentTrace] = await Promise.all([
+    fetch('artifacts/summary.json').then(r => r.json()),
+    fetch('artifacts/parity_diff.json').then(r => r.json()),
+    fetch('artifacts/lineage.json').then(r => r.json()),
+    fetch('artifacts/agent_trace.json').then(r => r.json()),
+  ]);
+  STATE = { summary, parity, lineage, traces: agentTrace.traces };
+  renderKPIs(summary);
+  renderParity(parity);
+  renderLineage(lineage);
+  renderTraces('all');
+}
+boot().catch(err => {
+  document.getElementById('badge-faults').textContent = 'Run benchmarks/run_benchmarks.py first';
+  console.error(err);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+version: "1.0"
+source_catalog: "databricks_unity_catalog"
+target_catalog: "gcp_dataplex_knowledge_catalog"
+gcp_project_placeholder: "${GCP_PROJECT_ID}"
+bigquery_dataset: "merklelake_gold"
+location: "US"
+taxonomy_name: "merklelake_pii_taxonomy"
+
+roles:
+  finance_analyst:
+    can_view_pii: false
+    max_bytes_billed: 500000000   # 500 MB cap
+    allowed_tables:
+      - "fct_daily_revenue"
+      - "stg_trips"
+      - "stg_payments_cdc"
+      - "gold_daily_revenue"
+  data_engineer:
+    can_view_pii: false
+    max_bytes_billed: 1000000000  # 1 GB cap
+    allowed_tables:
+      - "fct_daily_revenue"
+      - "stg_trips"
+      - "stg_payments_cdc"
+      - "dispatch_notes"
+      - "gold_daily_revenue"
+      - "quarantine_cdc"
+  dpo_auditor:
+    can_view_pii: true
+    max_bytes_billed: 1000000000
+    allowed_tables:
+      - "fct_daily_revenue"
+      - "stg_trips"
+      - "stg_payments_cdc"
+      - "dispatch_notes"
+      - "quarantine_cdc"
+
+row_level_policies:
+  - name: "tenant_isolation_policy"
+    table: "fct_daily_revenue"
+    column: "tenant_id"
+    predicate_template: "tenant_id = '{tenant_id}'"
+    applies_to_roles:
+      - "finance_analyst"
+      - "data_engineer"
+  - name: "tenant_isolation_stg_trips"
+    table: "stg_trips"
+    column: "tenant_id"
+    predicate_template: "tenant_id = '{tenant_id}'"
+    applies_to_roles:
+      - "finance_analyst"
+      - "data_engineer"
+  - name: "tenant_isolation_dispatch"
+    table: "dispatch_notes"
+    column: "tenant_id"
+    predicate_template: "tenant_id = '{tenant_id}'"
+    applies_to_roles:
+      - "finance_analyst"
+      - "data_engineer"
+
+pii_tags:
+  - tag: "PII_EMAIL"
+    masking_rule: "SHA256"
+    source_columns:
+      - "customer_email"
+    mask_expression: "CONCAT('REDACTED_EMAIL_', SUBSTR(SHA256({col}), 1, 8))"
+  - tag: "PII_PHONE"
+    masking_rule: "DEFAULT_MASKING_VALUE"
+    source_columns:
+      - "driver_phone"
+    mask_expression: "'REDACTED_PHONE'"
+  - tag: "PII_FREE_TEXT"
+    masking_rule: "ALWAYS_NULL"
+    source_columns:
+      - "dispatch_notes"
+      - "raw_note"
+    mask_expression: "'[REDACTED_FREE_TEXT]'"
+
+aspect_type:
+  name: "merklelake-data-quality-aspect"
+  fields:
+    - "source_dialect"
+    - "merkle_verified"
+    - "pii_classification"
+    - "migration_owner"

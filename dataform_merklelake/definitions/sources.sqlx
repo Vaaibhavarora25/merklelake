@@ -1,0 +1,5 @@
+config {
+  type: "declaration",
+  schema: "merklelake_bronze",
+  name: "trips_source"
+}

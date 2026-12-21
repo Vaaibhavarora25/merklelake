@@ -1,0 +1,5 @@
+defaultProject: your-gcp-project-id
+defaultLocation: US
+defaultDataset: merklelake_gold
+defaultAssertionDataset: merklelake_assertions
+dataformCoreVersion: 3.0.0

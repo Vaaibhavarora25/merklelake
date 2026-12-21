@@ -1,0 +1,16 @@
+merklelake:
+  target: duckdb_local
+  outputs:
+    duckdb_local:
+      type: duckdb
+      path: "data/merklelake.duckdb"
+      threads: 4
+    bigquery_sandbox:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('GCP_PROJECT_ID', 'your-gcp-project-id') }}"
+      dataset: merklelake_gold
+      threads: 4
+      timeout_seconds: 120
+      location: US
+      priority: interactive

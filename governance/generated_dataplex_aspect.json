@@ -1,0 +1,62 @@
+{
+  "aspectType": "merklelake-data-quality-aspect",
+  "sourceCatalog": "databricks_unity_catalog",
+  "targetCatalog": "gcp_dataplex_knowledge_catalog",
+  "taxonomy": "merklelake_pii_taxonomy",
+  "piiTags": [
+    {
+      "tag": "PII_EMAIL",
+      "maskingRule": "SHA256",
+      "columns": [
+        "customer_email"
+      ]
+    },
+    {
+      "tag": "PII_PHONE",
+      "maskingRule": "DEFAULT_MASKING_VALUE",
+      "columns": [
+        "driver_phone"
+      ]
+    },
+    {
+      "tag": "PII_FREE_TEXT",
+      "maskingRule": "ALWAYS_NULL",
+      "columns": [
+        "dispatch_notes",
+        "raw_note"
+      ]
+    }
+  ],
+  "rowAccessPolicies": [
+    {
+      "name": "tenant_isolation_policy",
+      "table": "fct_daily_revenue",
+      "column": "tenant_id",
+      "predicate_template": "tenant_id = '{tenant_id}'",
+      "applies_to_roles": [
+        "finance_analyst",
+        "data_engineer"
+      ]
+    },
+    {
+      "name": "tenant_isolation_stg_trips",
+      "table": "stg_trips",
+      "column": "tenant_id",
+      "predicate_template": "tenant_id = '{tenant_id}'",
+      "applies_to_roles": [
+        "finance_analyst",
+        "data_engineer"
+      ]
+    },
+    {
+      "name": "tenant_isolation_dispatch",
+      "table": "dispatch_notes",
+      "column": "tenant_id",
+      "predicate_template": "tenant_id = '{tenant_id}'",
+      "applies_to_roles": [
+        "finance_analyst",
+        "data_engineer"
+      ]
+    }
+  ]
+}

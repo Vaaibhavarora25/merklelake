@@ -1,0 +1,65 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "merklelake"
+version = "0.1.0"
+description = "Open-Format Lakehouse Migration, Merkle Parity & Governed-AI Control Plane (Delta/Iceberg -> BigQuery)"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.11"
+authors = [{name = "Vaaibhav Arora", email = "vaaibhavarora@gmail.com"}]
+dependencies = [
+    "duckdb>=1.1.0",
+    "pyarrow>=16.0.0",
+    "sqlglot>=25.0.0",
+    "pydantic>=2.7.0",
+    "pyyaml>=6.0.1",
+    "fastapi>=0.111.0",
+    "uvicorn>=0.30.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.5.0",
+    "mypy>=1.10.0",
+    "types-PyYAML>=6.0.12",
+]
+dbt = [
+    "dbt-duckdb>=1.8.0",
+]
+gcp = [
+    "dbt-bigquery>=1.8.0",
+    "google-adk>=1.0.0",
+    "google-cloud-bigquery>=3.25.0",
+]
+mcp = [
+    "mcp>=1.2.0",
+]
+
+[project.scripts]
+merklelake = "merklelake.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.11"
+ignore_missing_imports = true
+check_untyped_defs = true
+warn_unused_ignores = true

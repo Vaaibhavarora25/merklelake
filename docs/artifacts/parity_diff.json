@@ -1,0 +1,368 @@
+{
+  "faulty": {
+    "source_table": "trips_source.parquet",
+    "target_table": "trips_target_faulty.parquet",
+    "total_source_rows": 500000,
+    "total_target_rows": 500000,
+    "partitions_checked": 11,
+    "partitions_mismatched": 11,
+    "rows_scanned_merkle": 1000000,
+    "rows_scanned_full_diff_baseline": 1000000,
+    "drilldown_savings_pct": 0.0,
+    "global_dollar_delta": -769.94,
+    "verdict": "FAIL_DRIFT_DETECTED",
+    "duration_ms": 1321.6,
+    "partitions": [
+      {
+        "partition_date": "2026-10-28",
+        "source_rows": 0,
+        "target_rows": 334,
+        "source_merkle_xor": "0x0000000000000000",
+        "target_merkle_xor": "0x2403fea12e91fd9a",
+        "source_fare_sum": 0.0,
+        "target_fare_sum": 13708.2,
+        "status": "MISMATCH",
+        "dollar_delta": 13708.2,
+        "mismatched_sample_ids": [
+          "TRIP-0000000",
+          "TRIP-0004070",
+          "TRIP-0007030",
+          "TRIP-0008140",
+          "TRIP-0008510"
+        ]
+      },
+      {
+        "partition_date": "2026-10-29",
+        "source_rows": 50000,
+        "target_rows": 49989,
+        "source_merkle_xor": "0xefc42d3f23763543",
+        "target_merkle_xor": "0x7ad8bbd5577302fe",
+        "source_fare_sum": 2078810.97,
+        "target_fare_sum": 2078165.9,
+        "status": "MISMATCH",
+        "dollar_delta": -645.07,
+        "mismatched_sample_ids": [
+          "TRIP-0000000",
+          "TRIP-0000290",
+          "TRIP-0000370",
+          "TRIP-0000580",
+          "TRIP-0000740"
+        ]
+      },
+      {
+        "partition_date": "2026-10-30",
+        "source_rows": 50000,
+        "target_rows": 50028,
+        "source_merkle_xor": "0x5c49de7c200ed3b1",
+        "target_merkle_xor": "0xe17be063ad831a74",
+        "source_fare_sum": 2074384.29,
+        "target_fare_sum": 2075152.04,
+        "status": "MISMATCH",
+        "dollar_delta": 767.75,
+        "mismatched_sample_ids": [
+          "TRIP-0000111",
+          "TRIP-0000261",
+          "TRIP-0000481",
+          "TRIP-0000551",
+          "TRIP-0000841"
+        ]
+      },
+      {
+        "partition_date": "2026-10-31",
+        "source_rows": 50000,
+        "target_rows": 49943,
+        "source_merkle_xor": "0x11232370664ecdd1",
+        "target_merkle_xor": "0xc900132ae5c3e206",
+        "source_fare_sum": 2073158.88,
+        "target_fare_sum": 2071158.6,
+        "status": "MISMATCH",
+        "dollar_delta": -2000.28,
+        "mismatched_sample_ids": [
+          "TRIP-0000222",
+          "TRIP-0000232",
+          "TRIP-0000333",
+          "TRIP-0000522",
+          "TRIP-0000592"
+        ]
+      },
+      {
+        "partition_date": "2026-11-01",
+        "source_rows": 50000,
+        "target_rows": 50085,
+        "source_merkle_xor": "0xacd1df695e6948d7",
+        "target_merkle_xor": "0xb7cdbe196d4dc4e0",
+        "source_fare_sum": 2072118.02,
+        "target_fare_sum": 2075515.77,
+        "status": "MISMATCH",
+        "dollar_delta": 3397.75,
+        "mismatched_sample_ids": [
+          "TRIP-0000074",
+          "TRIP-0000333",
+          "TRIP-0000493",
+          "TRIP-0000703",
+          "TRIP-0000814"
+        ]
+      },
+      {
+        "partition_date": "2026-11-02",
+        "source_rows": 50000,
+        "target_rows": 49987,
+        "source_merkle_xor": "0xae25c4c78dcbd61e",
+        "target_merkle_xor": "0x10f97627576cb41f",
+        "source_fare_sum": 2077182.82,
+        "target_fare_sum": 2076627.88,
+        "status": "MISMATCH",
+        "dollar_delta": -554.94,
+        "mismatched_sample_ids": [
+          "TRIP-0000074",
+          "TRIP-0000174",
+          "TRIP-0000444",
+          "TRIP-0000464",
+          "TRIP-0000754"
+        ]
+      },
+      {
+        "partition_date": "2026-11-03",
+        "source_rows": 50000,
+        "target_rows": 50027,
+        "source_merkle_xor": "0xd1871e7e8e96318e",
+        "target_merkle_xor": "0x39d4b1338ac7fb8f",
+        "source_fare_sum": 2071286.57,
+        "target_fare_sum": 2072875.1,
+        "status": "MISMATCH",
+        "dollar_delta": 1588.53,
+        "mismatched_sample_ids": [
+          "TRIP-0000145",
+          "TRIP-0000185",
+          "TRIP-0000435",
+          "TRIP-0000555",
+          "TRIP-0000666"
+        ]
+      },
+      {
+        "partition_date": "2026-11-04",
+        "source_rows": 50000,
+        "target_rows": 49983,
+        "source_merkle_xor": "0x56c828223fa5718c",
+        "target_merkle_xor": "0x02965a10dd63c0ee",
+        "source_fare_sum": 2072213.79,
+        "target_fare_sum": 2071269.79,
+        "status": "MISMATCH",
+        "dollar_delta": -944.0,
+        "mismatched_sample_ids": [
+          "TRIP-0000296",
+          "TRIP-0000407",
+          "TRIP-0000666",
+          "TRIP-0000696",
+          "TRIP-0001036"
+        ]
+      },
+      {
+        "partition_date": "2026-11-05",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0x36154c343a422eb3",
+        "target_merkle_xor": "0xc8562daf5b262282",
+        "source_fare_sum": 2073975.29,
+        "target_fare_sum": 2073748.81,
+        "status": "MISMATCH",
+        "dollar_delta": -226.48,
+        "mismatched_sample_ids": [
+          "TRIP-0000037",
+          "TRIP-0000087",
+          "TRIP-0000377",
+          "TRIP-0000407",
+          "TRIP-0000667"
+        ]
+      },
+      {
+        "partition_date": "2026-11-06",
+        "source_rows": 50000,
+        "target_rows": 49992,
+        "source_merkle_xor": "0x633f7403af692a2a",
+        "target_merkle_xor": "0x38460110a2542fcf",
+        "source_fare_sum": 2075011.41,
+        "target_fare_sum": 2074642.3,
+        "status": "MISMATCH",
+        "dollar_delta": -369.11,
+        "mismatched_sample_ids": [
+          "TRIP-0000058",
+          "TRIP-0000148",
+          "TRIP-0000348",
+          "TRIP-0000518",
+          "TRIP-0000638"
+        ]
+      },
+      {
+        "partition_date": "2026-11-07",
+        "source_rows": 50000,
+        "target_rows": 49632,
+        "source_merkle_xor": "0x3939a05215b025c0",
+        "target_merkle_xor": "0x99f8c0e3b89e9849",
+        "source_fare_sum": 2070933.71,
+        "target_fare_sum": 2055441.42,
+        "status": "MISMATCH",
+        "dollar_delta": -15492.29,
+        "mismatched_sample_ids": [
+          "TRIP-0000029",
+          "TRIP-0000259",
+          "TRIP-0000319",
+          "TRIP-0000609",
+          "TRIP-0000629"
+        ]
+      }
+    ]
+  },
+  "clean": {
+    "source_table": "trips_source.parquet",
+    "target_table": "trips_source.parquet",
+    "total_source_rows": 500000,
+    "total_target_rows": 500000,
+    "partitions_checked": 10,
+    "partitions_mismatched": 0,
+    "rows_scanned_merkle": 0,
+    "rows_scanned_full_diff_baseline": 1000000,
+    "drilldown_savings_pct": 100.0,
+    "global_dollar_delta": 0.0,
+    "verdict": "PASS",
+    "duration_ms": 367.58,
+    "partitions": [
+      {
+        "partition_date": "2026-10-29",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0xefc42d3f23763543",
+        "target_merkle_xor": "0xefc42d3f23763543",
+        "source_fare_sum": 2078810.97,
+        "target_fare_sum": 2078810.97,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-10-30",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0x5c49de7c200ed3b1",
+        "target_merkle_xor": "0x5c49de7c200ed3b1",
+        "source_fare_sum": 2074384.29,
+        "target_fare_sum": 2074384.29,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-10-31",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0x11232370664ecdd1",
+        "target_merkle_xor": "0x11232370664ecdd1",
+        "source_fare_sum": 2073158.88,
+        "target_fare_sum": 2073158.88,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-11-01",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0xacd1df695e6948d7",
+        "target_merkle_xor": "0xacd1df695e6948d7",
+        "source_fare_sum": 2072118.02,
+        "target_fare_sum": 2072118.02,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-11-02",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0xae25c4c78dcbd61e",
+        "target_merkle_xor": "0xae25c4c78dcbd61e",
+        "source_fare_sum": 2077182.82,
+        "target_fare_sum": 2077182.82,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-11-03",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0xd1871e7e8e96318e",
+        "target_merkle_xor": "0xd1871e7e8e96318e",
+        "source_fare_sum": 2071286.57,
+        "target_fare_sum": 2071286.57,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-11-04",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0x56c828223fa5718c",
+        "target_merkle_xor": "0x56c828223fa5718c",
+        "source_fare_sum": 2072213.79,
+        "target_fare_sum": 2072213.79,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-11-05",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0x36154c343a422eb3",
+        "target_merkle_xor": "0x36154c343a422eb3",
+        "source_fare_sum": 2073975.29,
+        "target_fare_sum": 2073975.29,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-11-06",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0x633f7403af692a2a",
+        "target_merkle_xor": "0x633f7403af692a2a",
+        "source_fare_sum": 2075011.41,
+        "target_fare_sum": 2075011.41,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      },
+      {
+        "partition_date": "2026-11-07",
+        "source_rows": 50000,
+        "target_rows": 50000,
+        "source_merkle_xor": "0x3939a05215b025c0",
+        "target_merkle_xor": "0x3939a05215b025c0",
+        "source_fare_sum": 2070933.71,
+        "target_fare_sum": 2070933.71,
+        "status": "MATCH",
+        "dollar_delta": 0.0,
+        "mismatched_sample_ids": []
+      }
+    ]
+  },
+  "cdc": {
+    "raw_cdc_events": 254546,
+    "distinct_payment_ids": 250000,
+    "late_replay_duplicates_detected": 4546,
+    "post_dedup_rows": 250000,
+    "duplicates_remaining_after_merge": 0,
+    "idempotent_pass": true
+  },
+  "pii": {
+    "total_notes_scanned": 20000,
+    "pii_rows_blocked": 1053,
+    "ground_truth_pii_rows": 1053,
+    "true_positives": 1053,
+    "false_negatives": 0,
+    "recall_pct": 100.0
+  }
+}

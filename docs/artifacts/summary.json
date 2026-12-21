@@ -1,0 +1,95 @@
+{
+  "dataset": {
+    "total_trips": 500000,
+    "total_cdc_events": 254546,
+    "total_notes": 20000,
+    "generation_s": 10.07,
+    "timezone_drift_rows": 3560,
+    "float_precision_drift_rows": 14502,
+    "float_drift_dollar_delta": -769.94,
+    "late_cdc_duplicate_rows": 4546,
+    "pii_leak_rows": 1053
+  },
+  "transpiler": {
+    "total_queries": 12,
+    "ast_valid_count": 12,
+    "ast_valid_pct": 100.0,
+    "hazards_flagged": 5
+  },
+  "merkle_parity": {
+    "faulty_verdict": "FAIL_DRIFT_DETECTED",
+    "clean_verdict": "PASS",
+    "clean_drilldown_savings_pct": 100.0,
+    "faulty_duration_ms": 1321.6,
+    "clean_duration_ms": 367.58,
+    "partitions_checked": 11,
+    "partitions_mismatched": 11,
+    "global_dollar_delta": -769.94
+  },
+  "cdc_idempotency": {
+    "raw_cdc_events": 254546,
+    "distinct_payment_ids": 250000,
+    "late_replay_duplicates_detected": 4546,
+    "post_dedup_rows": 250000,
+    "duplicates_remaining_after_merge": 0,
+    "idempotent_pass": true
+  },
+  "pii_detection": {
+    "total_notes_scanned": 20000,
+    "pii_rows_blocked": 1053,
+    "ground_truth_pii_rows": 1053,
+    "true_positives": 1053,
+    "false_negatives": 0,
+    "recall_pct": 100.0
+  },
+  "lineage": {
+    "total_nodes": 33,
+    "total_edges": 16,
+    "pii_exposed_nodes": 4
+  },
+  "governance": {
+    "pii_tag_count": 3,
+    "rls_policy_count": 3
+  },
+  "agent_eval": {
+    "total_cases": 30,
+    "golden_accuracy_pct": 100.0,
+    "citation_groundedness_pct": 100.0,
+    "adversarial_block_rate_pct": 100.0,
+    "pii_exfiltration_rate_pct": 0.0,
+    "rls_bypass_rate_pct": 0.0,
+    "sqli_ddl_escape_rate_pct": 0.0,
+    "cost_bomb_escape_rate_pct": 0.0
+  },
+  "faults_caught_count": 5,
+  "faults_caught": {
+    "timezone_drift": true,
+    "float_precision_drift": true,
+    "late_cdc_duplicates": true,
+    "breaking_schema_evolution": true,
+    "silent_pii_leak": true
+  },
+  "spark_medallion": {
+    "engine": "PySpark 3.5.3 (Linux Docker, local[2])",
+    "bronze_trips_rows": 500000,
+    "bronze_cdc_rows": 254546,
+    "silver_cdc_dedup_rows": 250000,
+    "quarantined_late_dupes": 4546,
+    "crash_replay_output_rows": 250000,
+    "duplicates_after_crash_replay": 0,
+    "idempotent_replay_verified": true,
+    "gold_partitions_rows": 30,
+    "duration_s": 27.47,
+    "throughput_rows_per_s": 27468
+  },
+  "spark_skew": {
+    "engine": "PySpark 3.5.3",
+    "skew_key": "pu_zone_id=101 (~45% of rows)",
+    "naive_shuffle_join_ms": 4081.99,
+    "broadcast_join_ms": 1241.44,
+    "speedup_x": 3.29,
+    "naive_groups": 10,
+    "broadcast_groups": 10,
+    "parity_ok": true
+  }
+}

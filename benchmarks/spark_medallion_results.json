@@ -1,0 +1,13 @@
+{
+  "engine": "PySpark 3.5.3 (Linux Docker, local[2])",
+  "bronze_trips_rows": 500000,
+  "bronze_cdc_rows": 254546,
+  "silver_cdc_dedup_rows": 250000,
+  "quarantined_late_dupes": 4546,
+  "crash_replay_output_rows": 250000,
+  "duplicates_after_crash_replay": 0,
+  "idempotent_replay_verified": true,
+  "gold_partitions_rows": 30,
+  "duration_s": 27.47,
+  "throughput_rows_per_s": 27468
+}
